@@ -1,0 +1,28 @@
+total_timesteps: 500000
+save_dir: checkpoints
+
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  num_epochs: 10
+  num_minibatches: 4
+  normalize_advantages: true
+  target_kl: 0.03
+  anneal_lr: true
+
+loan_env:
+  max_steps: 252
+  seed: 42
+
+deposit_env:
+  max_steps: 252
+  seed: 42
+
+fee_env:
+  max_steps: 252
+  seed: 42

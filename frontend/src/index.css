@@ -1,0 +1,65 @@
+:root {
+  /* Primis Bank Brand Colors */
+  --primis-green: #84BD00;
+  --primis-green-dark: #6A9900;
+  --primis-green-light: #A3D940;
+  --primis-green-glow: rgba(132, 189, 0, 0.15);
+  --primis-green-subtle: rgba(132, 189, 0, 0.08);
+
+  /* Neutrals */
+  --bg-primary: #0F1118;
+  --bg-secondary: #1A1D2B;
+  --bg-card: #1E2235;
+  --bg-card-hover: #252A40;
+  --border: #2A2F45;
+  --border-light: #353B55;
+  --text-primary: #F8F9FA;
+  --text-secondary: #A0A8C0;
+  --text-muted: #6B7394;
+
+  /* Status */
+  --success: #84BD00;
+  --warning: #FFB020;
+  --danger: #FF4D6A;
+  --info: #38BDF8;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-green: 0 4px 20px rgba(132, 189, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primis-green);
+}

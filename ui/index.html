@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primis Bank - AI Pricing Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="assets/primis-logo.png" alt="Primis Bank" class="logo">
+            <span class="nav-divider"></span>
+            <span class="nav-title">AI Pricing Engine</span>
+        </div>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            <span class="status-text">RL Agents Online</span>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <!-- Market Overview Strip -->
+        <section class="market-strip">
+            <div class="market-card">
+                <span class="market-label">Fed Rate</span>
+                <span class="market-value" id="fed-rate">4.25%</span>
+                <span class="market-delta positive">+2bp</span>
+            </div>
+            <div class="market-card">
+                <span class="market-label">10Y Yield</span>
+                <span class="market-value" id="yield-10y">4.20%</span>
+                <span class="market-delta negative">-3bp</span>
+            </div>
+            <div class="market-card">
+                <span class="market-label">VIX</span>
+                <span class="market-value" id="vix">18.5</span>
+                <span class="market-delta positive">-1.2</span>
+            </div>
+            <div class="market-card">
+                <span class="market-label">Inflation</span>
+                <span class="market-value" id="inflation">3.2%</span>
+                <span class="market-delta">0bp</span>
+            </div>
+            <div class="market-card">
+                <span class="market-label">NIM</span>
+                <span class="market-value highlight" id="nim">3.52%</span>
+                <span class="market-delta positive">+5bp</span>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="grid-container">
+            <!-- Pricing Recommendations -->
+            <section class="panel panel-wide">
+                <div class="panel-header">
+                    <h2>AI Pricing Recommendations</h2>
+                    <div class="tab-group">
+                        <button class="tab active" data-tab="loans">Loans</button>
+                        <button class="tab" data-tab="deposits">Deposits</button>
+                        <button class="tab" data-tab="fees">Fees</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <!-- Loans Tab -->
+                    <div class="tab-content active" id="tab-loans">
+                        <div class="pricing-grid">
+                            <div class="pricing-card">
+                                <div class="segment-badge super-prime">Super Prime</div>
+                                <div class="rate-display">5.45%</div>
+                                <div class="rate-meta">
+                                    <span class="vs-competitor negative">-22bp vs market</span>
+                                    <span class="confidence">92% conf.</span>
+                                </div>
+                                <div class="rate-breakdown">
+                                    <div class="breakdown-item"><span>Base</span><span>4.25%</span></div>
+                                    <div class="breakdown-item"><span>Credit</span><span>+0.72%</span></div>
+                                    <div class="breakdown-item"><span>Term</span><span>+0.24%</span></div>
+                                    <div class="breakdown-item"><span>Market</span><span>+0.24%</span></div>
+                                </div>
+                            </div>
+                            <div class="pricing-card">
+                                <div class="segment-badge prime">Prime</div>
+                                <div class="rate-display">7.25%</div>
+                                <div class="rate-meta">
+                                    <span class="vs-competitor positive">+12bp vs market</span>
+                                    <span class="confidence">88% conf.</span>
+                                </div>
+                                <div class="rate-breakdown">
+                                    <div class="breakdown-item"><span>Base</span><span>4.25%</span></div>
+                                    <div class="breakdown-item"><span>Credit</span><span>+1.80%</span></div>
+                                    <div class="breakdown-item"><span>Term</span><span>+0.60%</span></div>
+                                    <div class="breakdown-item"><span>Market</span><span>+0.60%</span></div>
+                                </div>
+                            </div>
+                            <div class="pricing-card">
+                                <div class="segment-badge near-prime">Near Prime</div>
+                                <div class="rate-display">8.75%</div>
+                                <div class="rate-meta">
+                                    <span class="vs-competitor negative">-15bp vs market</span>
+                                    <span class="confidence">85% conf.</span>
+                                </div>
+                                <div class="rate-breakdown">
+                                    <div class="breakdown-item"><span>Base</span><span>4.25%</span></div>
+                                    <div class="breakdown-item"><span>Credit</span><span>+2.70%</span></div>
+                                    <div class="breakdown-item"><span>Term</span><span>+0.90%</span></div>
+                                    <div class="breakdown-item"><span>Market</span><span>+0.90%</span></div>
+                                </div>
+                            </div>
+                            <div class="pricing-card">
+                                <div class="segment-badge subprime">Subprime</div>
+                                <div class="rate-display">11.25%</div>
+                                <div class="rate-meta">
+                                    <span class="vs-competitor positive">+8bp vs market</span>
+                                    <span class="confidence">79% conf.</span>
+                                </div>
+                                <div class="rate-breakdown">
+                                    <div class="breakdown-item"><span>Base</span><span>4.25%</span></div>
+                                    <div class="breakdown-item"><span>Credit</span><span>+4.20%</span></div>
+                                    <div class="breakdown-item"><span>Term</span><span>+1.40%</span></div>
+                                    <div class="breakdown-item"><span>Market</span><span>+1.40%</span></div>
+                                </div>
+                            </div>
+                            <div class="pricing-card">
+                                <div class="segment-badge small-biz">Small Biz</div>
+                                <div class="rate-display">7.75%</div>
+                                <div class="rate-meta">
+                                    <span class="vs-competitor negative">-18bp vs market</span>
+                                    <span class="confidence">86% conf.</span>
+                                </div>
+                                <div class="rate-breakdown">
+                                    <div class="breakdown-item"><span>Base</span><span>4.25%</span></div>
+                                    <div class="breakdown-item"><span>Credit</span><span>+2.10%</span></div>
+                                    <div class="breakdown-item"><span>Term</span><span>+0.70%</span></div>
+                                    <div class="breakdown-item"><span>Market</span><span>+0.70%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deposits Tab -->
+                    <div class="tab-content" id="tab-deposits">
+                        <div class="deposit-grid">
+                            <div class="deposit-row">
+                                <span class="product-name">Savings</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 70%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">3.50%</span>
+                                <span class="rate-diff negative">-50bp</span>
+                            </div>
+                            <div class="deposit-row">
+                                <span class="product-name">Money Market</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 84%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">4.20%</span>
+                                <span class="rate-diff positive">+20bp</span>
+                            </div>
+                            <div class="deposit-row">
+                                <span class="product-name">3M CD</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 90%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">4.50%</span>
+                                <span class="rate-diff positive">+50bp</span>
+                            </div>
+                            <div class="deposit-row">
+                                <span class="product-name">6M CD</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 96%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">4.80%</span>
+                                <span class="rate-diff positive">+80bp</span>
+                            </div>
+                            <div class="deposit-row">
+                                <span class="product-name">12M CD</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 100%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">5.00%</span>
+                                <span class="rate-diff positive">+100bp</span>
+                            </div>
+                            <div class="deposit-row">
+                                <span class="product-name">24M CD</span>
+                                <div class="rate-bar-container">
+                                    <div class="rate-bar ours" style="width: 94%"></div>
+                                    <div class="rate-bar competitor" style="width: 80%"></div>
+                                </div>
+                                <span class="rate-value">4.70%</span>
+                                <span class="rate-diff positive">+70bp</span>
+                            </div>
+                        </div>
+                        <div class="deposit-legend">
+                            <span class="legend-item"><span class="legend-dot ours"></span>Primis Rate</span>
+                            <span class="legend-item"><span class="legend-dot competitor"></span>Market Avg</span>
+                        </div>
+                    </div>
+
+                    <!-- Fees Tab -->
+                    <div class="tab-content" id="tab-fees">
+                        <div class="fees-grid">
+                            <div class="fee-card">
+                                <div class="fee-name">Overdraft</div>
+                                <div class="fee-amount">$28.50</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 71%"></div>
+                                </div>
+                                <div class="fee-meta">71% of cap ($40)</div>
+                            </div>
+                            <div class="fee-card">
+                                <div class="fee-name">Monthly Maintenance</div>
+                                <div class="fee-amount">$9.75</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 39%"></div>
+                                </div>
+                                <div class="fee-meta">39% of cap ($25)</div>
+                            </div>
+                            <div class="fee-card">
+                                <div class="fee-name">Wire Transfer</div>
+                                <div class="fee-amount">$22.00</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 44%"></div>
+                                </div>
+                                <div class="fee-meta">44% of cap ($50)</div>
+                            </div>
+                            <div class="fee-card">
+                                <div class="fee-name">ATM (Out-of-Network)</div>
+                                <div class="fee-amount">$2.50</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 50%"></div>
+                                </div>
+                                <div class="fee-meta">50% of cap ($5)</div>
+                            </div>
+                            <div class="fee-card">
+                                <div class="fee-name">NSF</div>
+                                <div class="fee-amount">$25.00</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 69%"></div>
+                                </div>
+                                <div class="fee-meta">69% of cap ($36)</div>
+                            </div>
+                            <div class="fee-card">
+                                <div class="fee-name">Paper Statement</div>
+                                <div class="fee-amount">$3.00</div>
+                                <div class="fee-gauge">
+                                    <div class="gauge-fill" style="width: 30%"></div>
+                                </div>
+                                <div class="fee-meta">30% of cap ($10)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Yield Curve Chart -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Yield Curve</h2>
+                </div>
+                <div class="panel-body chart-container">
+                    <canvas id="yield-curve-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Portfolio Health -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Portfolio Health</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="gauge-grid">
+                        <div class="gauge-item">
+                            <svg class="gauge-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                                <circle class="gauge-fill-svg" cx="60" cy="60" r="50"
+                                        style="stroke-dasharray: 220; stroke-dashoffset: 88;"/>
+                            </svg>
+                            <div class="gauge-label">NIM</div>
+                            <div class="gauge-value">3.52%</div>
+                        </div>
+                        <div class="gauge-item">
+                            <svg class="gauge-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                                <circle class="gauge-fill-svg yellow" cx="60" cy="60" r="50"
+                                        style="stroke-dasharray: 220; stroke-dashoffset: 55;"/>
+                            </svg>
+                            <div class="gauge-label">LDR</div>
+                            <div class="gauge-value">81%</div>
+                        </div>
+                        <div class="gauge-item">
+                            <svg class="gauge-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                                <circle class="gauge-fill-svg green" cx="60" cy="60" r="50"
+                                        style="stroke-dasharray: 220; stroke-dashoffset: 165;"/>
+                            </svg>
+                            <div class="gauge-label">Delinquency</div>
+                            <div class="gauge-value">2.5%</div>
+                        </div>
+                    </div>
+                    <div class="metric-list">
+                        <div class="metric-row">
+                            <span>Total Assets</span>
+                            <span class="metric-val">$520M</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Total Deposits</span>
+                            <span class="metric-val">$6.4B</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Fee Income (Annual)</span>
+                            <span class="metric-val">$2.1M</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Customer Satisfaction</span>
+                            <span class="metric-val">74/100</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scenario Analysis -->
+            <section class="panel panel-wide">
+                <div class="panel-header">
+                    <h2>Scenario Analysis</h2>
+                    <button class="btn-primary" id="run-scenario">Run Simulation</button>
+                </div>
+                <div class="panel-body">
+                    <div class="scenario-controls">
+                        <div class="control-group">
+                            <label>Fed Rate Change (bp)</label>
+                            <input type="range" id="fed-change" min="-200" max="200" value="0" step="25">
+                            <span class="range-value" id="fed-change-val">0bp</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Unemployment Shock (pp)</label>
+                            <input type="range" id="unemp-shock" min="0" max="5" value="0" step="0.5">
+                            <span class="range-value" id="unemp-shock-val">0.0pp</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Horizon (days)</label>
+                            <input type="range" id="horizon" min="30" max="504" value="180" step="30">
+                            <span class="range-value" id="horizon-val">180d</span>
+                        </div>
+                    </div>
+                    <div class="scenario-results" id="scenario-results">
+                        <canvas id="scenario-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Performance -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Agent Performance</h2>
+                </div>
+                <div class="panel-body">
+                    <div style="position:relative; height:200px;">
+                        <canvas id="performance-chart"></canvas>
+                    </div>
+                    <div class="agent-stats">
+                        <div class="agent-stat">
+                            <span class="agent-name">Loan Agent</span>
+                            <span class="agent-sharpe">Sharpe: 1.84</span>
+                        </div>
+                        <div class="agent-stat">
+                            <span class="agent-name">Deposit Agent</span>
+                            <span class="agent-sharpe">Sharpe: 1.62</span>
+                        </div>
+                        <div class="agent-stat">
+                            <span class="agent-name">Fee Agent</span>
+                            <span class="agent-sharpe">Sharpe: 2.15</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explainability -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Decision Explainability</h2>
+                </div>
+                <div class="panel-body">
+                    <div style="position:relative; height:220px;">
+                        <canvas id="explainability-chart"></canvas>
+                    </div>
+                    <div class="explanation-list">
+                        <div class="explanation-item">
+                            <span class="driver-name">Fed Rate</span>
+                            <div class="driver-bar" style="width: 85%"></div>
+                            <span class="driver-direction up">increases rate</span>
+                        </div>
+                        <div class="explanation-item">
+                            <span class="driver-name">Competitor Rate</span>
+                            <div class="driver-bar" style="width: 72%"></div>
+                            <span class="driver-direction down">decreases rate</span>
+                        </div>
+                        <div class="explanation-item">
+                            <span class="driver-name">VIX</span>
+                            <div class="driver-bar" style="width: 58%"></div>
+                            <span class="driver-direction up">increases rate</span>
+                        </div>
+                        <div class="explanation-item">
+                            <span class="driver-name">Unemployment</span>
+                            <div class="driver-bar" style="width: 45%"></div>
+                            <span class="driver-direction up">increases rate</span>
+                        </div>
+                        <div class="explanation-item">
+                            <span class="driver-name">Consumer Conf.</span>
+                            <div class="driver-bar" style="width: 32%"></div>
+                            <span class="driver-direction down">decreases rate</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="assets/primis-logo.png" alt="Primis Bank" class="footer-logo">
+            <span class="footer-text">AI Pricing Engine v0.1 - Powered by Deep Reinforcement Learning</span>
+            <span class="footer-text">PPO + Actor-Critic with Attention | CIR + Nelson-Siegel Market Model</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
